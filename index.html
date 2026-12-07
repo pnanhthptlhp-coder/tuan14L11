@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề luyện tập phân hóa cao – Hóa học 11 – Chương 3</title>
+<style>
+:root{
+  --bg:#f3f6fb; --card:#ffffff; --ink:#1b2438; --muted:#5d6b86; --line:#dbe3f0;
+  --primary:#1f4fd8; --primary-d:#173aa3; --primary-l:#e8eefc;
+  --ok:#14804a; --ok-l:#e3f6ec; --bad:#c62828; --bad-l:#fdeaea; --warn:#b26a00; --warn-l:#fff4df;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+.hidden{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+
+/* ===== Start screen ===== */
+.paper{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 24px rgba(31,79,216,.08)}
+.start{max-width:760px;margin:28px auto}
+.start .head{text-align:center;padding:28px 24px 18px;border-bottom:3px double var(--line)}
+.start .org{font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.start h1{margin:8px 0 4px;font-size:24px;color:var(--primary-d);line-height:1.3}
+.start h2{margin:0;font-size:17px;font-weight:600}
+.start .sub{margin-top:8px;color:var(--muted);font-size:14px}
+.start .body{padding:22px 24px 26px}
+.fields{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.fields label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.fields input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+.fields input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-l)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.info div{background:var(--primary-l);border-radius:12px;padding:12px;text-align:center}
+.info b{display:block;font-size:22px;color:var(--primary-d)}
+.info span{font-size:13px;color:var(--muted)}
+.rules{background:var(--warn-l);border-left:5px solid var(--warn);border-radius:10px;padding:14px 18px;font-size:14.5px}
+.rules h3{margin:0 0 6px;font-size:15px;color:var(--warn)}
+.rules ul{margin:0;padding-left:20px}
+.rules li{margin:3px 0}
+.btn{appearance:none;border:0;background:var(--primary);color:#fff;font-weight:700;font-size:16px;padding:13px 26px;border-radius:12px;cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{background:var(--primary-d)}
+.btn.ghost{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}
+.btn.ghost:hover{background:var(--primary-l)}
+.btn.red{background:var(--bad)}
+.btn.block{display:block;width:100%;margin-top:18px}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
+
+/* ===== Exam ===== */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.topbar .in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .ttl{font-weight:700;font-size:15px;flex:1;min-width:180px}
+.topbar .ttl small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;padding:6px 14px;border-radius:10px;background:var(--primary-l);color:var(--primary-d)}
+.timer.low{background:var(--bad-l);color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.prog{width:100%;height:5px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--primary);transition:width .25s}
+.layout{display:grid;grid-template-columns:1fr 260px;gap:18px;align-items:start;margin-top:16px}
+.exam-head{padding:22px 24px;text-align:center;border-bottom:3px double var(--line)}
+.exam-head h1{margin:0;font-size:21px;color:var(--primary-d)}
+.exam-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.exam-head .who{margin-top:10px;font-size:14.5px;color:var(--ink)}
+.instr{margin:16px 24px 0;padding:11px 14px;background:var(--primary-l);border-radius:10px;font-size:14px}
+.qlist{padding:8px 24px 24px}
+.q{padding:18px 0;border-bottom:1px dashed var(--line);scroll-margin-top:90px}
+.q:last-child{border-bottom:0}
+.q .qt{font-size:16.5px;margin-bottom:10px}
+.q .qt b{color:var(--primary-d)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border:1.5px solid var(--line);border-radius:11px;cursor:pointer;background:#fff;transition:.12s;font-size:16px}
+.opt:hover{border-color:var(--primary);background:#f7f9ff}
+.opt .lb{font-weight:800;color:var(--primary-d);min-width:20px}
+.opt.sel{border-color:var(--primary);background:var(--primary-l);box-shadow:0 0 0 2px rgba(31,79,216,.15)}
+.opt.sel .lb{color:#fff;background:var(--primary);border-radius:50%;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;margin-right:-2px}
+.side{position:sticky;top:78px;padding:16px}
+.side h3{margin:0 0 10px;font-size:15px}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pal a{display:flex;align-items:center;justify-content:center;height:38px;border:1.5px solid var(--line);border-radius:9px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);background:#fff}
+.pal a.done{background:var(--primary);border-color:var(--primary);color:#fff}
+.legend{display:flex;gap:12px;font-size:12.5px;color:var(--muted);margin:12px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--line)}
+.legend i.d{background:var(--primary);border-color:var(--primary)}
+.stat{font-size:14px;margin-bottom:12px}
+.guard{font-size:12.5px;color:var(--warn);background:var(--warn-l);padding:8px 10px;border-radius:8px;margin-top:12px}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;z-index:100;padding:18px}
+.mbox{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mbox .ic{font-size:44px;line-height:1}
+.mbox h3{margin:10px 0 8px;font-size:20px}
+.mbox p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.mbox .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mbox.warn h3{color:var(--warn)}
+.mbox.lock h3{color:var(--bad)}
+
+/* ===== Result ===== */
+.res-top{padding:28px 24px;text-align:center}
+.score{font-size:64px;font-weight:900;color:var(--primary-d);line-height:1}
+.score small{font-size:24px;color:var(--muted);font-weight:600}
+.res-top .name{font-size:17px;font-weight:700;margin-bottom:6px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.chip{padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;background:var(--primary-l);color:var(--primary-d)}
+.chip.ok{background:var(--ok-l);color:var(--ok)} .chip.bad{background:var(--bad-l);color:var(--bad)} .chip.wn{background:var(--warn-l);color:var(--warn)}
+.lockmsg{margin:14px auto 0;max-width:560px;background:var(--bad-l);color:var(--bad);padding:10px 14px;border-radius:10px;font-size:14.5px;font-weight:600}
+.rv{padding:0 24px 24px}
+.rv h2{font-size:18px;margin:6px 0 4px}
+.rq{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.rq.ok{border-color:#9bd6b6;background:#fafffc}
+.rq.bad{border-color:#f0b4b4;background:#fffafa}
+.rq .qt{font-size:16px;margin-bottom:8px}
+.rq .qt b{color:var(--primary-d)}
+.tag{float:right;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:999px}
+.tag.ok{background:var(--ok-l);color:var(--ok)} .tag.bad{background:var(--bad-l);color:var(--bad)} .tag.no{background:var(--warn-l);color:var(--warn)}
+.ro{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ro div{padding:8px 11px;border:1.5px solid var(--line);border-radius:9px;font-size:15.5px}
+.ro div.right{background:var(--ok-l);border-color:var(--ok)}
+.ro div.wrong{background:var(--bad-l);border-color:var(--bad)}
+.exp{margin-top:10px;padding:10px 13px;background:#f5f7fb;border-left:4px solid var(--primary);border-radius:8px;font-size:14.5px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:18px 0 30px}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static;order:-1}
+  .pal{grid-template-columns:repeat(10,1fr)}
+  .pal a{height:34px;font-size:12.5px}
+}
+@media (max-width:620px){
+  .fields,.opts,.ro{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr}
+  .pal{grid-template-columns:repeat(6,1fr)}
+  .qlist,.rv{padding-left:14px;padding-right:14px}
+  .instr{margin-left:14px;margin-right:14px}
+  .score{font-size:52px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ MÀN HÌNH BẮT ĐẦU ============ -->
+<div id="startScreen" class="wrap">
+  <div class="paper start">
+    <div class="head">
+      <div class="org">Đề luyện tập · Kết nối tri thức với cuộc sống</div>
+      <h1>ĐỀ LUYỆN TẬP PHÂN HÓA CAO</h1>
+      <h2>HÓA HỌC 11 – CHƯƠNG 3: ĐẠI CƯƠNG HÓA HỌC HỮU CƠ</h2>
+      <div class="sub">30 câu trắc nghiệm nhiều lựa chọn · Bài 10 đến Bài 14</div>
+    </div>
+    <div class="body">
+      <div class="fields">
+        <div><label for="inName">Họ và tên</label><input id="inName" type="text" placeholder="Nhập họ và tên" autocomplete="off"></div>
+        <div><label for="inClass">Lớp</label><input id="inClass" type="text" placeholder="VD: 11A1" autocomplete="off"></div>
+      </div>
+      <div class="info">
+        <div><b>30</b><span>câu hỏi</span></div>
+        <div><b>50</b><span>phút</span></div>
+        <div><b>10</b><span>điểm (mỗi câu 0,33 điểm)</span></div>
+      </div>
+      <div class="rules">
+        <h3>⚠️ Quy định chống gian lận</h3>
+        <ul>
+          <li>Mỗi câu chỉ chọn <b>một</b> phương án đúng nhất.</li>
+          <li>Rời khỏi màn hình làm bài (chuyển tab, chuyển cửa sổ, thu nhỏ trình duyệt) <b>lần 1</b>: hệ thống cảnh báo.</li>
+          <li>Rời màn hình <b>lần 2</b>: bài thi bị <b>khóa và tự động nộp</b>.</li>
+          <li>Hết giờ, bài thi sẽ tự động nộp.</li>
+        </ul>
+      </div>
+      <div id="startErr" class="err"></div>
+      <button class="btn block" id="btnStart">Bắt đầu làm bài</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MÀN HÌNH LÀM BÀI ============ -->
+<div id="examScreen" class="hidden">
+  <div class="topbar">
+    <div class="in">
+      <div class="ttl">Hóa học 11 – Chương 3: Đại cương hóa học hữu cơ<small id="whoSmall"></small></div>
+      <div>Còn lại: <span class="timer" id="timer">50:00</span></div>
+      <button class="btn" id="btnSubmit" style="padding:9px 18px;font-size:15px">Nộp bài</button>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+  </div>
+  <div class="wrap">
+    <div class="layout">
+      <div class="paper">
+        <div class="exam-head">
+          <h1>ĐỀ LUYỆN TẬP PHÂN HÓA CAO</h1>
+          <p>HÓA HỌC 11 – CHƯƠNG 3: ĐẠI CƯƠNG HÓA HỌC HỮU CƠ</p>
+          <p><i>30 câu trắc nghiệm nhiều lựa chọn · Thời gian: 50 phút</i></p>
+          <div class="who" id="whoLine"></div>
+        </div>
+        <div class="instr"><b>Phạm vi:</b> Bài 10 đến Bài 14 – Hợp chất hữu cơ và hóa học hữu cơ; phương pháp tách biệt và tinh chế; công thức phân tử; cấu tạo hóa học; ôn tập chương 3.<br><b>Hướng dẫn:</b> Mỗi câu chỉ chọn một phương án đúng nhất.</div>
+        <div class="qlist" id="qlist"></div>
+      </div>
+      <aside class="paper side">
+        <h3>Bảng câu hỏi</h3>
+        <div class="stat">Đã làm: <b id="doneCnt">0</b>/30</div>
+        <div class="pal" id="pal"></div>
+        <div class="legend"><span><i class="d"></i>Đã chọn</span><span><i></i>Chưa làm</span></div>
+        <button class="btn ghost block" id="btnSubmit2" style="margin-top:6px;padding:10px">Nộp bài</button>
+        <div class="guard">🔒 Rời màn hình lần 1: cảnh báo · lần 2: khóa bài và tự động nộp.</div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MÀN HÌNH KẾT QUẢ ============ -->
+<div id="resultScreen" class="hidden">
+  <div class="wrap" style="max-width:900px">
+    <div class="paper">
+      <div class="res-top">
+        <div class="name" id="resName"></div>
+        <div class="score"><span id="resScore">0</span><small> / 10</small></div>
+        <div class="chips">
+          <span class="chip ok" id="chipOk"></span>
+          <span class="chip bad" id="chipBad"></span>
+          <span class="chip wn" id="chipNo"></span>
+          <span class="chip" id="chipTime"></span>
+        </div>
+        <div id="resLock" class="lockmsg hidden"></div>
+      </div>
+      <div class="rv">
+        <h2>Đáp án và giải thích chi tiết</h2>
+        <div id="review"></div>
+      </div>
+    </div>
+    <div class="foot">Hóa học 11 – Chương 3 · Kết nối tri thức với cuộc sống</div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div id="modal" class="modal hidden"><div class="mbox" id="mbox"></div></div>
+
+<script>
+/* ===================== DỮ LIỆU ĐỀ ===================== */
+const QUESTIONS = [
+{q:"Trong các chất sau, chất nào được xếp vào hợp chất hữu cơ theo cách phân loại thông thường ở chương trình Hóa học 11?",o:["Na₂CO₃","CaC₂","CH₃COONa","CO₂"],a:2,e:"Muối acetate là muối của acid hữu cơ. Carbonate, carbide và oxide của carbon thuộc nhóm ngoại lệ vô cơ."},
+{q:"Dãy nào gồm toàn các hợp chất hữu cơ?",o:["CO, CO₂, CH₄","CH₃OH, C₆H₆, CH₃COOH","Na₂CO₃, C₂H₄, C₂H₅Cl","CaC₂, CH₄, HCN"],a:1,e:"Methanol, benzene và acetic acid đều là hợp chất hữu cơ."},
+{q:"Nhận định nào mô tả đúng nhất đặc điểm chung của hợp chất hữu cơ?",o:["Tất cả đều tan tốt trong nước.","Liên kết hóa học chủ yếu là liên kết ion.","Liên kết hóa học chủ yếu là liên kết cộng hóa trị.","Tất cả đều có nhiệt độ nóng chảy thấp hơn nước."],a:2,e:"Liên kết trong hợp chất hữu cơ chủ yếu là liên kết cộng hóa trị; các tính chất vật lí còn lại không đúng cho mọi chất."},
+{q:"Cho các chất: CH₄, CH₃OH, CO₂, CH₂=CH₂, CH₃CHO, Na₂CO₃, CH₃COONa. Có bao nhiêu chất hữu cơ?",o:["3","4","5","6"],a:2,e:"CH₄, CH₃OH, ethylene, acetaldehyde và sodium acetate được xếp vào hợp chất hữu cơ; CO₂ và Na₂CO₃ là ngoại lệ vô cơ."},
+{q:"Nhóm chất nào dưới đây đều là dẫn xuất của hydrocarbon?",o:["CH₄, C₂H₆, C₆H₆","C₂H₄, C₂H₂, C₃H₈","CH₃Cl, C₂H₅OH, CH₃COOH","C₆H₆, C₇H₈, C₈H₁₀"],a:2,e:"Các chất ở phương án C có nguyên tố/nhóm chức ngoài C và H, thuộc dẫn xuất hydrocarbon."},
+{q:"Một hợp chất hữu cơ có phổ IR xuất hiện vạch hấp thụ mạnh khoảng 1 710 cm⁻¹. Nhóm liên kết nào có khả năng cao hiện diện?",o:["O–H","C=O","C≡C","C–O đơn"],a:1,e:"Vùng khoảng 1 650–1 750 cm⁻¹ thường đặc trưng cho dao động liên kết carbonyl C=O."},
+{q:"Phổ IR của chất X có dải rộng ở 3 200–3 600 cm⁻¹ và không có vạch hấp thụ carbonyl. Nhóm chức phù hợp nhất là",o:["alcohol có nhóm O–H","aldehyde","ketone","ester"],a:0,e:"Dải rộng 3 200–3 600 cm⁻¹ phù hợp dao động O–H của alcohol; aldehyde, ketone và ester có C=O."},
+{q:"Một mẫu chất hữu cơ lỏng gồm hai cấu tử có nhiệt độ sôi khác nhau đáng kể và hòa tan hoàn toàn vào nhau. Phương pháp thích hợp nhất để tách chúng là",o:["lọc","chiết bằng phễu chiết","chưng cất","kết tinh"],a:2,e:"Chưng cất dựa trên sự khác nhau về nhiệt độ sôi của các chất lỏng trộn lẫn."},
+{q:"Muốn tách iodine hòa tan trong nước bằng dung môi hữu cơ không trộn lẫn với nước, thao tác phù hợp nhất là",o:["kết tinh","chiết lỏng–lỏng","chưng cất đơn","lọc thường"],a:1,e:"Chiết dựa trên sự phân bố khác nhau của chất tan giữa hai dung môi không trộn lẫn."},
+{q:"Khi tinh chế một chất rắn có độ tan tăng mạnh theo nhiệt độ, phương pháp phù hợp nhất là",o:["kết tinh lại","chưng cất phân đoạn","chiết bằng phễu chiết","sắc kí khí"],a:0,e:"Hòa tan nóng rồi làm nguội để chất cần tinh chế kết tinh, còn tạp chất ở lại dung dịch."},
+{q:"Trong sắc kí cột, chất bị hấp phụ mạnh hơn trên pha tĩnh thường có xu hướng",o:["di chuyển nhanh hơn và ra khỏi cột trước","di chuyển chậm hơn và ra khỏi cột sau","không tương tác với pha động","luôn có nhiệt độ sôi thấp hơn"],a:1,e:"Tương tác mạnh với pha tĩnh làm chất di chuyển chậm hơn trong cột."},
+{q:"Một hỗn hợp gồm benzoic acid, naphthalene và n-butylamine được hòa tan trong ether. Có thể tách dựa trên tính acid–base bằng cách lần lượt xử lí với dung dịch HCl và NaOH. Nhận định nào đúng?",o:["n-Butylamine chuyển thành muối tan trong nước khi thêm HCl.","Naphthalene phản ứng với HCl tạo muối tan.","Benzoic acid chuyển thành muối tan trong ether khi thêm NaOH nước.","Cả ba chất đều chuyển thành muối tan trong nước khi thêm HCl."],a:0,e:"Amine có tính base, nhận proton từ HCl tạo muối ammonium tan trong pha nước; naphthalene trung tính."},
+{q:"Một hỗn hợp gồm cát, muối ăn và nước. Trình tự nào phù hợp để thu riêng cát và muối ăn?",o:["Chưng cất rồi chiết.","Lọc để tách cát, sau đó cô cạn/kết tinh dung dịch muối.","Chiết rồi lọc.","Kết tinh cát rồi chưng cất muối."],a:1,e:"Cát không tan được lọc ra; dung dịch muối được cô đặc và kết tinh để thu NaCl."},
+{q:"Một hợp chất X chứa 40,0% C; 6,67% H; còn lại là O theo khối lượng. Công thức đơn giản nhất của X là",o:["CH₂O","C₂H₄O₂","C₃H₆O₃","CHO"],a:0,e:"Trong 100 g: nC = 40/12 = 3,33; nH = 6,67; nO = 53,33/16 = 3,33. Tỉ lệ 1 : 2 : 1, công thức đơn giản nhất CH₂O."},
+{q:"Một chất có công thức đơn giản nhất là CH₂O và phân tử khối bằng 180. Công thức phân tử của chất là",o:["C₂H₄O₂","C₃H₆O₃","C₆H₁₂O₆","C₅H₁₀O₅"],a:2,e:"M(CH₂O) = 30; 180/30 = 6 nên công thức phân tử là C₆H₁₂O₆."},
+{q:"Đốt cháy hoàn toàn 0,10 mol hợp chất hữu cơ X chỉ chứa C, H, O thu được 0,30 mol CO₂ và 0,40 mol H₂O. Số nguyên tử C và H trong một phân tử X lần lượt là",o:["2 và 4","3 và 8","3 và 4","6 và 8"],a:1,e:"nC = 0,30/0,10 = 3; nH = 2×0,40/0,10 = 8. X có dạng C₃H₈Oᵧ."},
+{q:"Một hợp chất X có công thức đơn giản nhất C₂H₅O và phân tử khối bằng 90. Công thức phân tử của X là",o:["C₂H₅O","C₄H₁₀O₂","C₆H₁₅O₃","C₄H₁₀O"],a:1,e:"Khối lượng công thức đơn giản nhất là 45; hệ số 90/45 = 2. Công thức phân tử C₄H₁₀O₂."},
+{q:"Trong phổ khối lượng, peak ion phân tử [M⁺] của một chất xuất hiện tại m/z = 74 (giả sử ion mang điện tích +1). Phân tử khối của chất gần bằng",o:["37","73","74","148"],a:2,e:"Với ion phân tử mang điện tích +1, m/z xấp xỉ phân tử khối."},
+{q:"Một hợp chất X chứa 52,17% C; 13,04% H; còn lại là O. Phân tử khối của X bằng 46. Công thức phân tử phù hợp là",o:["CH₄O","C₂H₆O","C₂H₄O₂","C₃H₁₀O"],a:1,e:"Trong 100 g: nC ≈ 4,35; nH ≈ 13,04; nO ≈ 2,17; tỉ lệ 2 : 6 : 1. CTĐGN C₂H₆O có M = 46, nên CTPT trùng CTĐGN."},
+{q:"Hai chất có cùng công thức phân tử nhưng khác nhau về công thức cấu tạo được gọi là",o:["đồng đẳng","đồng vị","đồng phân cấu tạo","đồng khối"],a:2,e:"Đồng phân cấu tạo có cùng công thức phân tử nhưng khác trật tự liên kết giữa các nguyên tử."},
+{q:"Cặp chất nào sau đây là đồng phân nhóm chức?",o:["ethanol và dimethyl ether","methane và ethane","butane và 2-methylpropane","propene và propane"],a:0,e:"Ethanol và dimethyl ether cùng công thức C₂H₆O nhưng khác nhóm chức alcohol và ether."},
+{q:"Cặp chất nào sau đây thuộc cùng một dãy đồng đẳng?",o:["CH₃OH và CH₃COOH","CH₂=CH₂ và CH₃CH=CH₂","CH₃CH₂OH và CH₃OCH₃","CH₃CHO và CH₃COCH₃"],a:1,e:"Ethylene và propene đều là alkene, hơn kém nhau một nhóm –CH₂–."},
+{q:"Cho các công thức cấu tạo: (1) CH₃CH₂CH₂CH₃; (2) (CH₃)₃CH. Hai chất này là",o:["đồng đẳng","đồng phân cấu tạo","cùng một chất viết theo hai cách","đồng phân hình học"],a:1,e:"Cả hai có công thức phân tử C₄H₁₀ nhưng mạch carbon khác nhau: butane và 2-methylpropane."},
+{q:"Số đồng phân cấu tạo mạch hở của hydrocarbon có công thức phân tử C₅H₁₂ là",o:["2","3","4","5"],a:1,e:"Có 3 đồng phân: pentane, 2-methylbutane và 2,2-dimethylpropane."},
+{q:"Một hợp chất hữu cơ có công thức phân tử C₃H₆O₂. Chất nào sau đây có thể là đồng phân chức của chất còn lại?",o:["CH₃CH₂COOH và CH₃COOCH₃","CH₃CH₂OH và CH₃OCH₃","CH₃CHO và CH₃COCH₃","CH₃COOH và CH₃CH₂OH"],a:0,e:"Propanoic acid và methyl acetate cùng CTPT C₃H₆O₂, thuộc hai nhóm chức acid và ester."},
+{q:"Trong các công thức sau, công thức nào biểu diễn một alcohol?",o:["CH₃OCH₃","CH₃CHO","CH₃CH₂OH","CH₃COOH"],a:2,e:"CH₃CH₂OH có nhóm hydroxyl liên kết với carbon no, là alcohol."},
+{q:"Một hợp chất X có CTPT C₄H₈O, mạch hở, chứa nhóm carbonyl và chỉ có một nhóm chức. Số đồng phân aldehyde và ketone cấu tạo phù hợp là",o:["2","3","4","5"],a:1,e:"Các đồng phân carbonyl no, mạch hở gồm butanal, 2-methylpropanal và butan-2-one: tổng 3."},
+{q:"Một hợp chất X có CTPT C₄H₁₀O. Phổ IR có dải rộng khoảng 3 300 cm⁻¹. Nhận định phù hợp nhất là",o:["X chắc chắn là ether.","X có thể là alcohol do có nhóm O–H.","X chắc chắn là aldehyde.","X không chứa oxygen."],a:1,e:"Dải rộng khoảng 3 300 cm⁻¹ gợi ý liên kết O–H; với CTPT C₄H₁₀O, X có thể là alcohol."},
+{q:"Một hợp chất X có CTPT C₃H₆O₂. Phổ IR có peak mạnh gần 1 715 cm⁻¹ và dải rộng 2 500–3 300 cm⁻¹. Nhóm chức phù hợp nhất là",o:["ester","carboxylic acid","alcohol","ether"],a:1,e:"Carboxylic acid có liên kết C=O và dải O–H rất rộng đặc trưng khoảng 2 500–3 300 cm⁻¹."},
+{q:"Một chất X có công thức phân tử C₄H₁₀O. X phản ứng với Na giải phóng H₂, nhưng không phản ứng với Cu(OH)₂ ở điều kiện thường. Kết luận nào phù hợp nhất?",o:["X là ether.","X là alcohol đơn chức, không phải polyalcohol có các nhóm –OH kề nhau.","X là aldehyde.","X là carboxylic acid."],a:1,e:"Phản ứng với Na cho thấy có nhóm O–H. Không tạo phức xanh lam với Cu(OH)₂ không gợi ý polyalcohol có các nhóm –OH kề nhau; X phù hợp là alcohol đơn chức."}
+];
+
+const TOTAL = QUESTIONS.length;
+const DURATION = 50 * 60;          // giây
+const LABELS = ["A","B","C","D"];
+const KEY = "hoa11_ch3_exam_v1";
+
+/* ===================== TRẠNG THÁI ===================== */
+let S = null;   // {name, cls, start, end, answers[], violations, submitted, locked, finishedAt}
+let tickId = null, lastViol = 0;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const r = sessionStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function show(id){ ["startScreen","examScreen","resultScreen"].forEach(x => $(x).classList.toggle("hidden", x !== id)); window.scrollTo(0,0); }
+
+/* ===================== MODAL ===================== */
+function modal(html, cls){ $("mbox").className = "mbox " + (cls||""); $("mbox").innerHTML = html; $("modal").classList.remove("hidden"); }
+function closeModal(){ $("modal").classList.add("hidden"); }
+
+/* ===================== BẮT ĐẦU ===================== */
+$("btnStart").onclick = () => {
+  const name = $("inName").value.trim(), cls = $("inClass").value.trim();
+  if(!name || !cls){ $("startErr").textContent = "Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi làm bài."; return; }
+  const now = Date.now();
+  S = {name, cls, start: now, end: now + DURATION*1000, answers: new Array(TOTAL).fill(-1), violations: 0, submitted:false, locked:false, finishedAt:null};
+  save(); buildExam(); show("examScreen"); startTick();
+};
+
+/* ===================== DỰNG ĐỀ ===================== */
+function buildExam(){
+  $("whoLine").innerHTML = "Họ và tên: <b>"+esc(S.name)+"</b> &nbsp;·&nbsp; Lớp: <b>"+esc(S.cls)+"</b>";
+  $("whoSmall").textContent = S.name + " – " + S.cls;
+  let h = "", p = "";
+  QUESTIONS.forEach((it,i) => {
+    h += '<div class="q" id="q'+i+'"><div class="qt"><b>Câu '+(i+1)+'.</b> '+esc(it.q)+'</div><div class="opts">';
+    it.o.forEach((t,k) => {
+      h += '<div class="opt" data-q="'+i+'" data-k="'+k+'"><span class="lb">'+LABELS[k]+'.</span><span>'+esc(t)+'</span></div>';
+    });
+    h += '</div></div>';
+    p += '<a href="#q'+i+'" id="p'+i+'">'+(i+1)+'</a>';
+  });
+  $("qlist").innerHTML = h; $("pal").innerHTML = p;
+  $("qlist").onclick = e => {
+    const o = e.target.closest(".opt"); if(!o || S.submitted) return;
+    S.answers[+o.dataset.q] = +o.dataset.k; save(); refresh();
+  };
+  refresh();
+}
+function refresh(){
+  let done = 0;
+  document.querySelectorAll(".opt").forEach(o => {
+    const sel = S.answers[+o.dataset.q] === +o.dataset.k;
+    o.classList.toggle("sel", sel);
+  });
+  S.answers.forEach((a,i) => { if(a >= 0) done++; $("p"+i).classList.toggle("done", a >= 0); });
+  $("doneCnt").textContent = done;
+  $("progBar").style.width = (done/TOTAL*100) + "%";
+}
+
+/* ===================== ĐỒNG HỒ ===================== */
+function fmt(s){ const m = Math.floor(s/60), x = s%60; return String(m).padStart(2,"0")+":"+String(x).padStart(2,"0"); }
+function startTick(){
+  clearInterval(tickId);
+  const f = () => {
+    const left = Math.max(0, Math.round((S.end - Date.now())/1000));
+    $("timer").textContent = fmt(left);
+    $("timer").classList.toggle("low", left <= 300);
+    if(left <= 0){ clearInterval(tickId); submit("time"); }
+  };
+  f(); tickId = setInterval(f, 500);
+}
+
+/* ===================== NỘP BÀI ===================== */
+function askSubmit(){
+  if(!S || S.submitted) return;
+  const un = S.answers.filter(a => a < 0).length;
+  modal('<div class="ic">📝</div><h3>Nộp bài?</h3><p>'+(un ? 'Bạn còn <b>'+un+' câu</b> chưa trả lời. ' : 'Bạn đã trả lời tất cả các câu. ')+'Sau khi nộp sẽ không thể sửa bài.</p><div class="row"><button class="btn ghost" id="mNo">Tiếp tục làm</button><button class="btn" id="mYes">Nộp bài</button></div>');
+  $("mNo").onclick = closeModal;
+  $("mYes").onclick = () => { closeModal(); submit("manual"); };
+}
+$("btnSubmit").onclick = askSubmit;
+$("btnSubmit2").onclick = askSubmit;
+
+function submit(reason){
+  if(!S || S.submitted) return;
+  S.submitted = true; S.finishedAt = Date.now();
+  if(reason === "lock") S.locked = true;
+  S.reason = reason;
+  clearInterval(tickId); save(); closeModal();
+  showResult();
+}
+
+/* ===================== KẾT QUẢ ===================== */
+function showResult(){
+  let ok = 0, no = 0;
+  QUESTIONS.forEach((it,i) => { const a = S.answers[i]; if(a < 0) no++; else if(a === it.a) ok++; });
+  const bad = TOTAL - ok - no;
+  const score = Math.round(ok * 10 / TOTAL * 100) / 100;
+  const used = Math.min(DURATION, Math.round((S.finishedAt - S.start)/1000));
+  $("resName").textContent = S.name + " – Lớp " + S.cls;
+  $("resScore").textContent = score.toLocaleString("vi-VN", {minimumFractionDigits:2, maximumFractionDigits:2});
+  $("chipOk").textContent = "✔ Đúng: " + ok;
+  $("chipBad").textContent = "✘ Sai: " + bad;
+  $("chipNo").textContent = "○ Bỏ trống: " + no;
+  $("chipTime").textContent = "⏱ Thời gian: " + fmt(used);
+  const lm = $("resLock");
+  if(S.reason === "lock"){ lm.textContent = "Bài thi đã bị khóa và tự động nộp vì rời khỏi màn hình làm bài lần thứ 2."; lm.classList.remove("hidden"); }
+  else if(S.reason === "time"){ lm.textContent = "Đã hết giờ làm bài, hệ thống tự động nộp bài."; lm.classList.remove("hidden"); }
+  else lm.classList.add("hidden");
+
+  let h = "";
+  QUESTIONS.forEach((it,i) => {
+    const a = S.answers[i];
+    const st = a < 0 ? "no" : (a === it.a ? "ok" : "bad");
+    const tag = a < 0 ? "Bỏ trống" : (a === it.a ? "Đúng" : "Sai");
+    h += '<div class="rq '+(st==="no"?"":st)+'"><span class="tag '+st+'">'+tag+'</span><div class="qt"><b>Câu '+(i+1)+'.</b> '+esc(it.q)+'</div><div class="ro">';
+    it.o.forEach((t,k) => {
+      let c = ""; if(k === it.a) c = "right"; else if(k === a) c = "wrong";
+      h += '<div class="'+c+'"><b>'+LABELS[k]+'.</b> '+esc(t)+(k===a?' &nbsp;<i>(bạn chọn)</i>':'')+'</div>';
+    });
+    h += '</div><div class="exp"><b>Đáp án: '+LABELS[it.a]+'.</b> '+esc(it.e)+'</div></div>';
+  });
+  $("review").innerHTML = h;
+  show("resultScreen");
+}
+
+/* ===================== CHỐNG GIAN LẬN ===================== */
+function onLeave(){
+  if(!S || S.submitted || $("examScreen").classList.contains("hidden")) return;
+  const now = Date.now();
+  if(now - lastViol < 1500) return;       // tránh đếm trùng (blur + visibilitychange)
+  lastViol = now;
+  S.violations++; save();
+  if(S.violations === 1){
+    modal('<div class="ic">⚠️</div><h3>Cảnh báo lần 1</h3><p>Bạn vừa rời khỏi màn hình làm bài. Nếu rời màn hình thêm <b>1 lần nữa</b>, bài thi sẽ bị <b>khóa và tự động nộp</b>.</p><div class="row"><button class="btn" id="mOk">Tôi đã hiểu, tiếp tục làm bài</button></div>', "warn");
+    $("mOk").onclick = closeModal;
+  } else {
+    submit("lock");
+  }
+}
+document.addEventListener("visibilitychange", () => { if(document.hidden) onLeave(); });
+window.addEventListener("blur", onLeave);
+
+/* Hạn chế sao chép / chuột phải / phím tắt trong lúc thi */
+function examActive(){ return S && !S.submitted && !$("examScreen").classList.contains("hidden"); }
+["copy","cut","paste","contextmenu","dragstart"].forEach(ev => document.addEventListener(ev, e => { if(examActive()) e.preventDefault(); }));
+document.addEventListener("keydown", e => {
+  if(!examActive()) return;
+  const k = e.key.toLowerCase();
+  if(e.key === "F12" || e.key === "PrintScreen" || ((e.ctrlKey||e.metaKey) && ["c","x","v","a","s","p","u"].includes(k)) || ((e.ctrlKey||e.metaKey) && e.shiftKey && ["i","j","c"].includes(k))) e.preventDefault();
+});
+window.addEventListener("beforeunload", e => { if(examActive()){ e.preventDefault(); e.returnValue = ""; } });
+
+/* ===================== KHÔI PHỤC KHI TẢI LẠI TRANG ===================== */
+(function init(){
+  const saved = load();
+  if(!saved) return;
+  S = saved;
+  if(S.submitted){ showResult(); return; }
+  if(Date.now() >= S.end){ buildExam(); submit("time"); return; }
+  buildExam(); show("examScreen"); startTick();
+})();
+</script>
+</body>
+</html>
